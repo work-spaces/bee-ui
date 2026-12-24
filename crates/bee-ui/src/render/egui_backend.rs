@@ -1422,8 +1422,29 @@ impl Backend for EguiBackend {
 
         ui.add_enabled_ui(!props.disabled, |enabled_ui| {
             enabled_ui.scope(|combo_ui| {
-                combo_ui.spacing_mut().button_padding =
-                    egui::vec2(style.toggle_padding_x, style.toggle_padding_y);
+                let mut padding_x = style.toggle_padding_x;
+                let mut padding_y = style.toggle_padding_y;
+                let mut text_size = combo_ui.style().text_styles[&egui::TextStyle::Button].size;
+                let mut min_height = combo_ui.spacing().interact_size.y;
+                let mut strong = false;
+                match props.size {
+                    ButtonSize::Small => {
+                        padding_x *= 0.75;
+                        padding_y *= 0.75;
+                        text_size = (text_size - 2.0).max(12.0);
+                        min_height = (min_height - 4.0).max(28.0);
+                    }
+                    ButtonSize::Medium => {}
+                    ButtonSize::Large => {
+                        padding_x += 4.0;
+                        padding_y += 3.0;
+                        text_size += 2.0;
+                        min_height = min_height.max(46.0);
+                        strong = true;
+                    }
+                }
+                combo_ui.spacing_mut().button_padding = egui::vec2(padding_x, padding_y);
+                combo_ui.spacing_mut().interact_size.y = min_height;
 
                 let popup_visuals = combo_ui.visuals().clone();
                 let border_stroke =
@@ -1458,12 +1479,19 @@ impl Backend for EguiBackend {
                     visuals.widgets.noninteractive.fg_stroke.color = style.item_disabled_text;
                 }
 
+                let mut selected_rich_text = egui::RichText::new(selected_text)
+                    .color(selected_text_color)
+                    .size(text_size);
+                if strong {
+                    selected_rich_text = selected_rich_text.strong();
+                }
+
                 // `Ui::id()` is shared by sibling child scopes, so identical dropdowns placed
                 // side by side (same label and item count) would clash. `unique_id()` is
                 // distinct per sibling and stable across frames.
                 let combo_id = combo_ui.unique_id().with("dropdown");
                 let combo_response = egui::ComboBox::from_id_salt(combo_id)
-                    .selected_text(egui::RichText::new(selected_text).color(selected_text_color))
+                    .selected_text(selected_rich_text)
                     .show_ui(combo_ui, |options_ui| {
                         *options_ui.visuals_mut() = popup_visuals.clone();
 

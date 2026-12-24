@@ -1,4 +1,4 @@
-use crate::core::Variant;
+use crate::{components::ButtonSize, core::Variant};
 
 #[derive(Clone, Debug)]
 pub struct DropdownItem {
@@ -54,6 +54,7 @@ impl From<String> for DropdownItem {
 pub struct DropdownProps {
     pub label: String,
     pub variant: Variant,
+    pub size: ButtonSize,
     pub items: Vec<DropdownItem>,
     pub align_end: bool,
     pub disabled: bool,
@@ -64,6 +65,7 @@ impl DropdownProps {
         Self {
             label: label.into(),
             variant: Variant::Secondary,
+            size: ButtonSize::Medium,
             items: Vec::new(),
             align_end: false,
             disabled: false,
@@ -82,6 +84,19 @@ impl DropdownProps {
     pub fn variant(mut self, variant: Variant) -> Self {
         self.variant = variant;
         self
+    }
+
+    pub fn size(mut self, size: ButtonSize) -> Self {
+        self.size = size;
+        self
+    }
+
+    pub fn small(self) -> Self {
+        self.size(ButtonSize::Small)
+    }
+
+    pub fn large(self) -> Self {
+        self.size(ButtonSize::Large)
     }
 
     pub fn align_end(mut self, align_end: bool) -> Self {
@@ -111,6 +126,7 @@ impl DropdownProps {
 pub struct Dropdown {
     pub label: String,
     pub variant: Variant,
+    pub size: ButtonSize,
     pub items: Vec<DropdownItem>,
     pub align_end: bool,
     pub disabled: bool,
@@ -121,6 +137,7 @@ impl Dropdown {
         Self {
             label: label.into(),
             variant: Variant::Secondary,
+            size: ButtonSize::Medium,
             items: Vec::new(),
             align_end: false,
             disabled: false,
@@ -139,6 +156,19 @@ impl Dropdown {
     pub fn variant(mut self, variant: Variant) -> Self {
         self.variant = variant;
         self
+    }
+
+    pub fn size(mut self, size: ButtonSize) -> Self {
+        self.size = size;
+        self
+    }
+
+    pub fn small(self) -> Self {
+        self.size(ButtonSize::Small)
+    }
+
+    pub fn large(self) -> Self {
+        self.size(ButtonSize::Large)
     }
 
     pub fn align_end(mut self, align_end: bool) -> Self {
@@ -165,6 +195,7 @@ impl From<Dropdown> for DropdownProps {
         Self {
             label: value.label,
             variant: value.variant,
+            size: value.size,
             items: value.items,
             align_end: value.align_end,
             disabled: value.disabled,
@@ -177,6 +208,7 @@ impl From<DropdownProps> for Dropdown {
         Self {
             label: value.label,
             variant: value.variant,
+            size: value.size,
             items: value.items,
             align_end: value.align_end,
             disabled: value.disabled,
