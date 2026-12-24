@@ -5,6 +5,8 @@ pub struct CardProps {
     pub variant: Variant,
     pub outlined: bool,
     pub fill_height: bool,
+    /// Width divided by height. The card is at least `width / aspect_ratio` tall.
+    pub aspect_ratio: Option<f32>,
     pub header: Option<Span>,
     pub footer: Option<Span>,
 }
@@ -58,6 +60,11 @@ impl CardProps {
         self.fill_height = true;
         self
     }
+
+    pub fn aspect_ratio(mut self, aspect_ratio: f32) -> Self {
+        self.aspect_ratio = Some(aspect_ratio);
+        self
+    }
 }
 
 impl Default for CardProps {
@@ -66,6 +73,7 @@ impl Default for CardProps {
             variant: Variant::Primary,
             outlined: false,
             fill_height: false,
+            aspect_ratio: None,
             header: None,
             footer: None,
         }
@@ -77,6 +85,7 @@ pub struct Card {
     pub variant: Variant,
     pub outlined: bool,
     pub fill_height: bool,
+    pub aspect_ratio: Option<f32>,
     pub header: Option<Span>,
     pub footer: Option<Span>,
 }
@@ -123,6 +132,11 @@ impl Card {
         self
     }
 
+    pub fn aspect_ratio(mut self, aspect_ratio: f32) -> Self {
+        self.aspect_ratio = Some(aspect_ratio);
+        self
+    }
+
     pub fn props(self) -> CardProps {
         self.into()
     }
@@ -134,6 +148,7 @@ impl Default for Card {
             variant: Variant::Primary,
             outlined: false,
             fill_height: false,
+            aspect_ratio: None,
             header: None,
             footer: None,
         }
@@ -146,6 +161,7 @@ impl From<Card> for CardProps {
             variant: value.variant,
             outlined: value.outlined,
             fill_height: value.fill_height,
+            aspect_ratio: value.aspect_ratio,
             header: value.header,
             footer: value.footer,
         }
@@ -158,6 +174,7 @@ impl From<CardProps> for Card {
             variant: value.variant,
             outlined: value.outlined,
             fill_height: value.fill_height,
+            aspect_ratio: value.aspect_ratio,
             header: value.header,
             footer: value.footer,
         }
@@ -192,5 +209,13 @@ mod tests {
 
         assert_eq!(card.header, Some(Span::from("Summary")));
         assert_eq!(card.footer, Some(Span::from("Updated")));
+    }
+
+    #[test]
+    fn card_aspect_ratio_survives_props_conversion() {
+        let props = Card::with_title("Square").aspect_ratio(1.0).props();
+
+        assert_eq!(props.aspect_ratio, Some(1.0));
+        assert_eq!(Card::from(props).aspect_ratio, Some(1.0));
     }
 }

@@ -131,6 +131,7 @@ pub struct ButtonComponentTokens {
     pub disabled_opacity: f32,
     pub focus_ring_width: f32,
     pub focus_ring_opacity: f32,
+    pub min_height: f32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -407,6 +408,7 @@ pub fn button_component() -> ButtonComponentTokens {
         disabled_opacity: 0.65,
         focus_ring_width: 4.0,
         focus_ring_opacity: 0.5,
+        min_height: 32.0,
     }
 }
 
@@ -910,6 +912,7 @@ mod tests {
 
         assert_eq!(button.padding_x, 12.0);
         assert_eq!(button.padding_y, 6.0);
+        assert_eq!(button.min_height, 32.0);
         assert_eq!(button.disabled_opacity, 0.65);
 
         assert_eq!(alert.padding_x, 16.0);

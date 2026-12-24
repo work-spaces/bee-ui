@@ -1,7 +1,7 @@
 use crate::{
     components::{
-        AlertProps, BadgeProps, Button, ButtonGroupProps, CardProps, CloseButtonProps, ColProps,
-        ContainerProps, DropdownProps, FloatingLabelProps, FormCheckKind, FormCheckProps,
+        AlertProps, BadgeProps, Button, ButtonGroupProps, ButtonSize, CardProps, CloseButtonProps,
+        ColProps, ContainerProps, DropdownProps, FloatingLabelProps, FormCheckKind, FormCheckProps,
         FormControlProps, FormLabelProps, FormRangeProps, FormSelectProps, FormTextProps,
         LabelProps, LabelSize, ListGroupProps, NavProps, NavbarProps, PaginationProps,
         PlaceholderProps, ProgressProps, RowProps, SpinnerProps, TableProps, TextProps,
@@ -545,6 +545,12 @@ impl Backend for EguiBackend {
                 frame
                     .show(card_slot_ui, |card_ui| {
                         card_ui.set_min_width(card_ui.available_width());
+                        if let Some(aspect_ratio) = props
+                            .aspect_ratio
+                            .filter(|ratio| ratio.is_finite() && *ratio > 0.0)
+                        {
+                            card_ui.set_min_height(card_ui.available_width() / aspect_ratio);
+                        }
                         body(card_ui)
                     })
                     .inner
@@ -553,12 +559,17 @@ impl Backend for EguiBackend {
         .inner
     }
 
-    fn render_badge(&mut self, ui: &mut egui::Ui, props: &BadgeProps) {
+    fn render_badge(&mut self, ui: &mut egui::Ui, props: &BadgeProps) -> egui::Response {
         let style = self.theme.resolve_badge_style(props.variant, props.pill);
 
         ui.scope(|scope_ui| {
             scope_ui.spacing_mut().button_padding = egui::vec2(style.padding_x, style.padding_y);
 
+            let sense = if props.clickable {
+                egui::Sense::click()
+            } else {
+                egui::Sense::hover()
+            };
             let badge = Self::span_to_button(
                 scope_ui,
                 &props.text,
@@ -567,13 +578,14 @@ impl Backend for EguiBackend {
                     .size(style.text_size),
                 &self.theme,
             )
-            .sense(egui::Sense::hover())
+            .sense(sense)
             .fill(style.fill)
             .stroke(egui::Stroke::new(style.border_width, style.border))
             .corner_radius(corner_radius(style.corner_radius));
 
-            scope_ui.add(badge);
-        });
+            scope_ui.add(badge)
+        })
+        .inner
     }
 
     fn render_label(&mut self, ui: &mut egui::Ui, props: &LabelProps) {
@@ -613,16 +625,35 @@ impl Backend for EguiBackend {
     }
 
     fn render_button(&mut self, ui: &mut egui::Ui, button: &Button) -> egui::Response {
-        let style = self.theme.resolve_button_style(button.variant);
+        let mut style = self.theme.resolve_button_style(button.variant);
+        match button.size {
+            ButtonSize::Small => {
+                style.padding_x *= 0.75;
+                style.padding_y *= 0.75;
+                style.text_size = (style.text_size - 2.0).max(12.0);
+                style.min_height = (style.min_height - 4.0).max(28.0);
+            }
+            ButtonSize::Medium => {}
+            ButtonSize::Large => {
+                style.padding_x += 4.0;
+                style.padding_y += 3.0;
+                style.text_size += 2.0;
+                style.min_height = style.min_height.max(46.0);
+            }
+        }
 
         let response = ui
             .scope(|scope_ui| {
                 scope_ui.spacing_mut().button_padding =
                     egui::vec2(style.padding_x, style.padding_y);
+                scope_ui.spacing_mut().interact_size.y = style.min_height;
 
-                let text = egui::RichText::new(&button.text)
+                let mut text = egui::RichText::new(&button.text)
                     .color(style.text)
                     .size(style.text_size);
+                if button.size == ButtonSize::Large {
+                    text = text.strong();
+                }
 
                 let widget = if let Some(icon) = button.icon {
                     let icon = SpanIcon::new(icon);

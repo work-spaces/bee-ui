@@ -1,11 +1,20 @@
 use crate::core::{SvgIcon, Variant};
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ButtonSize {
+    Small,
+    #[default]
+    Medium,
+    Large,
+}
+
 #[derive(Clone, Debug)]
 pub struct Button {
     pub text: String,
     pub icon: Option<SvgIcon>,
     pub icon_after_text: bool,
     pub variant: Variant,
+    pub size: ButtonSize,
     pub enabled: bool,
     pub hover_text: Option<String>,
     pub on_click: Option<fn(&egui::Context)>,
@@ -18,6 +27,7 @@ impl Button {
             icon: None,
             icon_after_text: false,
             variant: Variant::Primary,
+            size: ButtonSize::Medium,
             enabled: true,
             hover_text: None,
             on_click: None,
@@ -79,6 +89,19 @@ impl Button {
         self
     }
 
+    pub fn size(mut self, size: ButtonSize) -> Self {
+        self.size = size;
+        self
+    }
+
+    pub fn small(self) -> Self {
+        self.size(ButtonSize::Small)
+    }
+
+    pub fn large(self) -> Self {
+        self.size(ButtonSize::Large)
+    }
+
     pub fn enabled(mut self, enabled: bool) -> Self {
         self.enabled = enabled;
         self
@@ -110,6 +133,7 @@ mod tests {
         assert!(button.icon.is_none());
         assert!(!button.icon_after_text);
         assert_eq!(button.variant, Variant::Warning);
+        assert_eq!(button.size, ButtonSize::Medium);
         assert!(!button.enabled);
         assert!(button.hover_text.is_none());
         assert!(button.on_click.is_none());
@@ -140,5 +164,11 @@ mod tests {
     fn button_accepts_string_text_input() {
         let button = Button::new(String::from("Rebalance"));
         assert_eq!(button.text, "Rebalance");
+    }
+
+    #[test]
+    fn button_size_builder_selects_large_size() {
+        let button = Button::success("Continue").large();
+        assert_eq!(button.size, ButtonSize::Large);
     }
 }

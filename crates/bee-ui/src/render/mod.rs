@@ -43,7 +43,7 @@ pub(crate) trait Backend {
     where
         F: FnOnce(&mut egui::Ui) -> R;
 
-    fn render_badge(&mut self, ui: &mut egui::Ui, props: &BadgeProps);
+    fn render_badge(&mut self, ui: &mut egui::Ui, props: &BadgeProps) -> egui::Response;
 
     fn render_label(&mut self, ui: &mut egui::Ui, props: &LabelProps);
 

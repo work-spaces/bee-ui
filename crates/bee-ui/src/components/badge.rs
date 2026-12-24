@@ -5,6 +5,7 @@ pub struct BadgeProps {
     pub text: Span,
     pub variant: Variant,
     pub pill: bool,
+    pub clickable: bool,
 }
 
 impl BadgeProps {
@@ -13,6 +14,7 @@ impl BadgeProps {
             text: text.into(),
             variant: Variant::Primary,
             pill: false,
+            clickable: false,
         }
     }
 
@@ -29,6 +31,11 @@ impl BadgeProps {
     pub fn as_pill(self) -> Self {
         self.pill(true)
     }
+
+    pub fn clickable(mut self, clickable: bool) -> Self {
+        self.clickable = clickable;
+        self
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -36,6 +43,7 @@ pub struct Badge {
     pub text: Span,
     pub variant: Variant,
     pub pill: bool,
+    pub clickable: bool,
 }
 
 impl Badge {
@@ -44,6 +52,7 @@ impl Badge {
             text: text.into(),
             variant: Variant::Primary,
             pill: false,
+            clickable: false,
         }
     }
 
@@ -93,6 +102,11 @@ impl Badge {
         self.pill(true)
     }
 
+    pub fn clickable(mut self, clickable: bool) -> Self {
+        self.clickable = clickable;
+        self
+    }
+
     pub fn props(self) -> BadgeProps {
         self.into()
     }
@@ -104,6 +118,7 @@ impl From<Badge> for BadgeProps {
             text: value.text,
             variant: value.variant,
             pill: value.pill,
+            clickable: value.clickable,
         }
     }
 }
@@ -114,6 +129,7 @@ impl From<BadgeProps> for Badge {
             text: value.text,
             variant: value.variant,
             pill: value.pill,
+            clickable: value.clickable,
         }
     }
 }
@@ -131,6 +147,18 @@ mod tests {
         assert_eq!(danger.variant, Variant::Danger);
         assert_eq!(healthy.text, Span::from("Healthy"));
         assert!(healthy.pill);
+        assert!(!healthy.clickable);
+    }
+
+    #[test]
+    fn badge_clickability_is_opt_in_and_preserved_in_props() {
+        let static_badge = Badge::new("Status");
+        let clickable = Badge::secondary("Selected item").as_pill().clickable(true);
+
+        assert!(!static_badge.clickable);
+        let props = clickable.props();
+        assert!(props.clickable);
+        assert!(Badge::from(props).clickable);
     }
 
     #[test]

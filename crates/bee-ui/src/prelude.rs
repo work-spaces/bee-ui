@@ -9,22 +9,23 @@ pub use crate::chart::{
 };
 pub use crate::components::{
     ActiveIndexState, Alert, AlertProps, Badge, BadgeProps, Button, ButtonGroup, ButtonGroupProps,
-    Card, CardProps, ChangeResponse, CloseButton, CloseButtonProps, Col, ColProps, Container,
-    ContainerKind, ContainerProps, ContainerScroll, DisclosureState, Dropdown, DropdownItem,
-    DropdownProps, FloatingLabel, FloatingLabelProps, FormCheck, FormCheckKind, FormCheckProps,
-    FormControl, FormControlProps, FormLabel, FormLabelProps, FormRange, FormRangeProps,
-    FormSelect, FormSelectOption, FormSelectProps, FormText, FormTextProps, FormValidationState,
-    HStack, Icon, IconProps, ItemClickResponse, Label, LabelProps, LabelSize, ListGroup,
-    ListGroupItem, ListGroupProps, Nav, NavItem, NavProps, Navbar, NavbarProps, NavbarResponse,
-    PageItem, Pagination, PaginationProps, Placeholder, PlaceholderProps, Progress, ProgressProps,
-    Row, RowProps, Spinner, SpinnerProps, SvgIcon, Table, TableAutoSizeMode, TableProps, TableRow,
-    Text, TextProps, ValidationFeedback, ValidationFeedbackProps,
+    ButtonSize, Card, CardProps, ChangeResponse, CloseButton, CloseButtonProps, Col, ColProps,
+    Container, ContainerKind, ContainerProps, ContainerScroll, DisclosureState, Dropdown,
+    DropdownItem, DropdownProps, FloatingLabel, FloatingLabelProps, FormCheck, FormCheckKind,
+    FormCheckProps, FormControl, FormControlProps, FormLabel, FormLabelProps, FormRange,
+    FormRangeProps, FormSelect, FormSelectOption, FormSelectProps, FormText, FormTextProps,
+    FormValidationState, HStack, HStackJustify, Icon, IconProps, ItemClickResponse, Label,
+    LabelProps, LabelSize, ListGroup, ListGroupItem, ListGroupProps, Nav, NavItem, NavProps,
+    Navbar, NavbarProps, NavbarResponse, PageItem, Pagination, PaginationProps, Placeholder,
+    PlaceholderProps, Progress, ProgressProps, Row, RowProps, Spinner, SpinnerProps, SvgIcon,
+    Table, TableAutoSizeMode, TableProps, TableRow, Text, TextProps, ValidationFeedback,
+    ValidationFeedbackProps,
 };
 pub use crate::core::{
     RichText, SpanFont, SpanIcon, SpanRun, SpanText, SpanTextStyle, UiRoot, UiTheme, Variant,
 };
 pub use crate::demo::show_bootstrap_demo;
-pub use crate::layout::{Breakpoint, Spacing, Span};
+pub use crate::layout::{Breakpoint, Responsive, Spacing, Span};
 pub use crate::map::{
     Map, MapControlPanel, MapIcon, MapRoute, MapRouteInterpolation, Position, Projector, lat_lon,
     lon_lat,

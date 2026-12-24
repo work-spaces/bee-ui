@@ -9,9 +9,9 @@ use crate::{
         ActiveIndexState, AlertProps, BadgeProps, Button, ButtonGroupProps, CardProps,
         CloseButtonProps, ColProps, ColValidationIssue, ContainerProps, ContainerScroll,
         DisclosureState, DropdownProps, FloatingLabelProps, FormCheckProps, FormControlProps,
-        FormLabelProps, FormRangeProps, FormSelectProps, FormTextProps, HStack, LabelProps,
-        ListGroupProps, NavProps, NavbarProps, PaginationProps, PlaceholderProps, ProgressProps,
-        RowProps, SpinnerProps, TableProps, TextProps, ValidationFeedbackProps,
+        FormLabelProps, FormRangeProps, FormSelectProps, FormTextProps, HStack, HStackJustify,
+        LabelProps, ListGroupProps, NavProps, NavbarProps, PaginationProps, PlaceholderProps,
+        ProgressProps, RowProps, SpinnerProps, TableProps, TextProps, ValidationFeedbackProps,
     },
     core::{
         response::{ChangeResponse, ItemClickResponse, NavbarResponse},
@@ -484,6 +484,10 @@ impl<'ui> UiRoot<'ui> {
 
         if props.wrap {
             self.ui.horizontal_wrapped(body).inner
+        } else if props.justify == HStackJustify::End {
+            self.ui
+                .with_layout(egui::Layout::right_to_left(egui::Align::Center), body)
+                .inner
         } else {
             self.ui.horizontal(body).inner
         }
@@ -668,13 +672,15 @@ impl<'ui> UiRoot<'ui> {
         TimeSeriesPlot::show(self.ui, &props, &dataset, viewport);
     }
 
-    pub fn badge(&mut self, badge: impl Into<BadgeProps>) {
+    /// Draws a badge and returns its `egui::Response`. Badges are non-interactive by default;
+    /// set `Badge::clickable(true)` to make the badge respond to clicks.
+    pub fn badge(&mut self, badge: impl Into<BadgeProps>) -> egui::Response {
         let props = badge.into();
         if self.in_row() {
             return self.loose_child(|ui| ui.badge(props));
         }
         self.sync_theme_mode();
-        self.root_state.backend.render_badge(self.ui, &props);
+        self.root_state.backend.render_badge(self.ui, &props)
     }
 
     pub fn label(&mut self, label: impl Into<LabelProps>) {
@@ -1022,8 +1028,10 @@ fn container_body<R>(
         0.0
     };
 
-    let horizontal_padding = props.padding.gutter_x();
-    let vertical_padding = props.padding.gutter_y();
+    let breakpoint = resolve_active_breakpoint(available_width, root_state.backend.breakpoints());
+    let padding = props.padding.resolve_for(breakpoint);
+    let horizontal_padding = padding.gutter_x();
+    let vertical_padding = padding.gutter_y();
     let content_height = (container_height - 2.0 * vertical_padding).max(0.0);
 
     ui.horizontal_top(|row_ui| {

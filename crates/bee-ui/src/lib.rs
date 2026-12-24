@@ -23,12 +23,12 @@
 //!
 //! | `UiRoot` method | Returns |
 //! | --- | --- |
-//! | `button`, `close_button` | `egui::Response` (`.clicked()`, `.hovered()`, `.on_hover_text()`, ...) |
+//! | `button`, `close_button`, `badge` | `egui::Response` (`.clicked()`, `.hovered()`, `.on_hover_text()`, ...) |
 //! | `button_group`, `list_group`, `nav`, `pagination`, `table`, `dropdown` | [`ItemClickResponse`](components::ItemClickResponse) (`.clicked()`, `.clicked_index()`, `.item_clicked(i)`) |
 //! | `navbar` | [`NavbarResponse`](components::NavbarResponse) (item clicks plus `.brand_clicked()`) |
 //! | `form_control`, `form_select`, `form_check`, `form_range`, `floating_label` | [`ChangeResponse`](components::ChangeResponse) (`.changed()`) |
 //! | `container`, `row`, `col`, `hstack`, `card`, `with_*` scopes, `raw` | the closure's return value |
-//! | display-only widgets (`badge`, `label`, `text`, `alert`, ...) | `()` |
+//! | display-only widgets (`label`, `text`, `alert`, ...) | `()` |
 //!
 //! ```no_run
 //! use bee_ui::prelude::*;

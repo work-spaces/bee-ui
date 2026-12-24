@@ -1,4 +1,4 @@
-use crate::layout::Spacing;
+use crate::layout::{Responsive, Spacing};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ContainerKind {
@@ -20,7 +20,7 @@ pub enum ContainerScroll {
 pub struct ContainerProps {
     pub fluid: bool,
     pub max_width: Option<f32>,
-    pub padding: Spacing,
+    pub padding: Responsive<Spacing>,
     pub scroll: ContainerScroll,
     pub fill_height: bool,
 }
@@ -30,7 +30,7 @@ impl ContainerProps {
         Self {
             fluid: false,
             max_width: None,
-            padding: Spacing::new(0.0, 0.0),
+            padding: Responsive::new(Spacing::new(0.0, 0.0)),
             scroll: ContainerScroll::None,
             fill_height: false,
         }
@@ -40,7 +40,7 @@ impl ContainerProps {
         Self {
             fluid: true,
             max_width: None,
-            padding: Spacing::new(0.0, 0.0),
+            padding: Responsive::new(Spacing::new(0.0, 0.0)),
             scroll: ContainerScroll::None,
             fill_height: false,
         }
@@ -51,8 +51,8 @@ impl ContainerProps {
         self
     }
 
-    pub fn padding(mut self, padding: Spacing) -> Self {
-        self.padding = padding;
+    pub fn padding(mut self, padding: impl Into<Responsive<Spacing>>) -> Self {
+        self.padding = padding.into();
         self
     }
 

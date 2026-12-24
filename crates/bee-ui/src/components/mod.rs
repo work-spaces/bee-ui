@@ -27,7 +27,7 @@ pub use crate::core::{
 };
 pub use alert::{Alert, AlertProps};
 pub use badge::{Badge, BadgeProps};
-pub use button::Button;
+pub use button::{Button, ButtonSize};
 pub use button_group::{ButtonGroup, ButtonGroupProps};
 pub use card::{Card, CardProps};
 pub use close_button::{CloseButton, CloseButtonProps};
@@ -49,7 +49,7 @@ pub use placeholder::{Placeholder, PlaceholderProps};
 pub use progress::{Progress, ProgressProps};
 pub use row::{Row, RowProps};
 pub use spinner::{Spinner, SpinnerProps};
-pub use stack::HStack;
+pub use stack::{HStack, HStackJustify};
 pub use state::{ActiveIndexState, DisclosureState};
 pub use table::{Table, TableAutoSizeMode, TableProps, TableRow};
 pub use text::{Text, TextProps};
